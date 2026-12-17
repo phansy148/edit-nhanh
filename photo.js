@@ -49,6 +49,37 @@ const SCENES = [
     { pose: 'jump', n: 'Nhảy', box: [1, 0, 2, 3], l: ['Hẹn giờ hoặc chụp liên tiếp', 'Đứng thấp để chân trông dài'] },
     { pose: 'couple', n: 'Chụp đôi', box: [0, 0, 3, 3], l: ['Tựa vai nhau, người cao đứng sau', 'Máy ngang tầm mắt, cách 2 m'] },
     { pose: 'group3', n: 'Nhóm 3 người', box: [0, 0, 3, 3], l: ['Xếp hình chữ V', 'Người cao ở giữa, vai chạm nhau'] } ] },
+  { id: "phuot", n: "Phượt / đường đèo", ic: "🏍️", c: ["#5a7a8a", "#1a2428"], tip: "Dừng ở điểm ngắm cảnh, đứng lệch một bên chừa núi, đèo. Ngược sáng nhẹ lúc 16–17h cho viền tóc đẹp. Mặc áo khoác màu nổi trên nền núi.", cards: [
+    { pose: "stand", n: "Đứng cạnh xe máy", f: "ph1", box: [0, 0, 2, 3], l: ["Một tay đặt lên yên hoặc tay lái", "Quay mặt nhìn đèo phía xa", "Chừa núi và đường bên phải"] },
+    { pose: "sit", n: "Ngồi nghỉ ven đường ngắm núi", f: "ph2", box: [0, 0, 2, 3], l: ["Ngồi trên tường đá, tay chống ra sau", "Mắt nhìn thung lũng", "Chụp từ thấp, chừa trời"] },
+    { pose: "wide", n: "Dang tay trên đèo", f: "ph3", box: [1, 0, 2, 3], l: ["Dang hai tay đón gió ở đỉnh đèo", "Chụp từ phía sau", "Chừa trời và núi phía trên"] },
+    { pose: "walk", n: "Đi bộ ba lô giữa núi", f: "ph4", box: [0, 0, 2, 3], l: ["Đeo ba lô, bước đều lên dốc", "Mắt nhìn phía trước", "Chừa đường mòn phía trước"] },
+    { pose: "back", n: "Quay lưng ngắm thung lũng", f: "ph5", box: [0, 0, 2, 3], l: ["Đứng quay lưng ngắm cảnh", "Một tay cầm mũ", "Chừa thung lũng bên phải"] },
+    { pose: "jump", n: "Chạy trên đường vắng", f: "ph6", box: [1, 0, 2, 3], l: ["Chạy bước dài, giang hai tay", "Chụp liên tiếp", "Đứng thấp, chụp hướng lên"] },
+    { pose: "stand", n: "Dựa xe máy trên đèo (bên phải)", f: "mh0", box: [1, 0, 3, 3], l: ["Dựa nhẹ vào xe, tay đặt lên yên", "Nhìn núi xa", "Chừa núi và đường ở bên trái"] },
+    { pose: "sit", n: "Ngồi tường đá ruộng bậc thang", f: "mh1", box: [1, 0, 3, 3], l: ["Ngồi nghiêng, đội mũ, đeo ba lô", "Nhìn ra ruộng bậc thang", "Chừa thung lũng ở bên trái"] },
+    { pose: "wide", n: "Dang tay trên biển mây", f: "mh2", box: [1, 0, 3, 3], l: ["Quay lưng, dang tay đón gió", "Đứng ở giữa-phải khung", "Chừa biển mây ở bên trái và phía trên"] } ] },
+  { id: "vlog", n: "Vlog du lịch", ic: "🧳", c: ["#6a5a8a", "#201a30"], tip: "Dáng tự nhiên như đang đi chơi: kéo vali, cầm bản đồ, tự quay vlog. Nhờ bạn chụp từ xa 3–4 m để thấy cả bối cảnh.", cards: [
+    { pose: "walk", n: "Kéo vali ở sân ga", f: "vl1", box: [1, 0, 2, 3], l: ["Kéo vali bước đều, nhìn phía trước", "Đứng giữa khung", "Chừa sảnh hai bên"] },
+    { pose: "stand", n: "Cầm điện thoại, ly cà phê ở phố cổ", f: "vl2", box: [1, 0, 2, 3], l: ["Một tay điện thoại, tay kia ly cà phê", "Đứng lệch giữa, nhìn máy", "Chừa tường vàng phía sau"] },
+    { pose: "wave", n: "Vẫy tay chào ở địa danh", f: "vl3", box: [1, 0, 2, 3], l: ["Vẫy tay chào, cười tươi", "Đứng trước cổng thành", "Chừa địa danh phía sau"] },
+    { pose: "sit", n: "Ngồi cửa sổ tàu", f: "vl4", box: [0, 0, 2, 3], l: ["Tựa tay lên cằm, nhìn ra cửa sổ", "Chụp chếch 45°", "Chừa cảnh đồng ruộng bên phải"] },
+    { pose: "walk", n: "Đi dạo đường biển vắng", f: "mh3", box: [1, 0, 3, 3], l: ["Bước đều, cười nhìn máy", "Đứng ở bên phải khung", "Chừa biển và trời bên trái"] },
+    { pose: "sit", n: "Ngồi ghế quán ven hồ", f: "mh4", box: [1, 0, 3, 3], l: ["Ngồi ghế cao, cầm ly cà phê", "Cười nhìn máy", "Chừa hồ và núi ở bên trái"] },
+    { pose: "wave", n: "Kéo vali vẫy tay ở phố cổ", f: "mh5", box: [1, 0, 3, 3], l: ["Kéo vali, giơ tay vẫy", "Quay đầu cười", "Chừa con hẻm phía trước"] },
+    { pose: "sit", n: "Ngồi ghế sân ga xem điện thoại", f: "mh6", box: [1, 0, 3, 3], l: ["Ngồi nghiêng, cúi xem điện thoại", "Ba lô để cạnh", "Chừa đường ray bên trái"] },
+    { pose: "walk", n: "Đi trên cầu ven sông", f: "mh7", box: [1, 0, 3, 3], l: ["Đi bước dài, nhìn phía trước", "Váy bay nhẹ", "Chừa skyline bên trái"] } ] },
+  { id: "doisong", n: "Đời thường", ic: "🌿", c: ["#6a8a6a", "#1c2a1c"], tip: "Chụp nhẹ nhàng như ảnh đời thường: đi dạo, chợ, hiệu sách. Ánh sáng tự nhiên, đừng gồng dáng, cười thật.", cards: [
+    { pose: "walk", n: "Đi dạo công viên", f: "ds1", box: [1, 0, 2, 3], l: ["Đi chậm, tay cầm túi vải", "Mắt nhìn phía trước", "Chừa lối đi phía trước"] },
+    { pose: "stand", n: "Hiệu sách, thư viện", f: "ds2", box: [1, 0, 2, 3], l: ["Cầm sách đọc, dựa nhẹ giá", "Cúi đầu nhìn nghiêng", "Ánh đèn ấm, chừa kệ sách"] },
+    { pose: "sit", n: "Ngồi bậc thềm nhà cổ", f: "ds3", box: [0, 0, 2, 3], l: ["Ôm gối, nhìn nghiêng ra xa", "Chụp ngang tầm mắt", "Chừa cửa gỗ bên phải"] },
+    { pose: "hip", n: "Dắt xe đạp có giỏ hoa", f: "ds4", box: [1, 0, 3, 3], l: ["Dắt xe, quay đầu cười", "Đứng bên phải khung", "Chừa đường phố bên trái"] },
+    { pose: "sit", n: "Ngồi sofa cà phê cạnh cửa sổ", f: "mh9", box: [1, 0, 3, 3], l: ["Hai tay cầm ly, nhìn ra cửa sổ", "Ánh sáng cửa sổ từ bên trái", "Chụp ngang tầm mắt"] } ] },
+  { id: "an", n: "Ăn uống / quán ăn", ic: "🍜", c: ["#a8603a", "#2a1408"], tip: "Chụp lúc đồ ăn vừa ra, ánh sáng cạnh cửa sổ hoặc đèn vàng. Đặt đồ ăn ở tiền cảnh, mặt ở 1/3 khung.", cards: [
+    { pose: "face", n: "Nâng ly nhìn máy", f: "an1", box: [0, 0, 3, 2], l: ["Hai tay nâng ly trước ngực", "Cười nhìn máy", "Bàn đồ ăn ở phía dưới"] },
+    { pose: "face", n: "Gắp đồ ăn đưa lên", f: "an2", box: [0, 0, 3, 2], l: ["Dùng đũa gắp đưa gần miệng", "Chụp cận, hơi chếch lên", "Nồi lẩu hoặc nướng làm nền"] },
+    { pose: "sit", n: "Ngồi quán vỉa hè", f: "an3", box: [0, 0, 2, 3], l: ["Ngồi ghế nhựa thấp, tô phở trên bàn", "Cười, tay cầm đũa", "Chụp ngang tầm mắt"] },
+    { pose: "walk", n: "Cầm ly nước đi chợ đêm", f: "an4", box: [1, 0, 2, 3], l: ["Một tay cầm ly nước mang đi", "Bước chậm, nhìn biển hiệu", "Chừa phố ẩm thực phía trước"] } ] },
   { id: 'pho', n: 'Phố / đường hàng cây', ic: '🌳', c: ['#4a6a4a', '#1d2a1d'], tip: 'Chọn con phố có hàng cây hoặc tường màu trầm. Giờ đẹp: sáng sớm hoặc 16–17h, ánh nắng xiên. Đứng cách nền 2–3 m để nền hơi mờ.', cards: [
     { pose: 'walk', n: 'Bước chậm nhìn xa', box: [0, 0, 2, 3], l: ['Người ở 6 ô bên trái', 'Bước chậm, mắt nhìn ra xa', 'Chừa khoảng trống phía trước người đi'] },
     { pose: 'back', n: 'Quay lưng nhìn phố', box: [0, 1, 2, 3], l: ['Người chiếm 3 ô bên trái', 'Quay lưng, hơi ngẩng nhìn ra xa'] },
@@ -59,10 +90,15 @@ const SCENES = [
     { pose: 'hip', n: 'Tay cầm điện thoại', box: [0, 0, 2, 3], l: ['Tay cầm điện thoại tự nhiên', 'Mắt nhìn xuống hoặc nhìn nghiêng'] } ] },
   { id: 'hoa', n: 'Hoa / bờ hồ', ic: '🌸', c: ['#c58fa5', '#3d2a3a'], tip: 'Hoa nở và mặt hồ đứng yên đẹp nhất lúc sáng sớm hoặc chiều muộn. Dùng hoa làm tiền cảnh mờ để tăng chiều sâu.', cards: [
     { pose: 'back', n: 'Mỉm cười nhìn xa', box: [0, 1, 2, 3], l: ['Người ở 6 ô bên trái', 'Mỉm cười, mắt nhìn ra xa mặt hồ'] },
+    { pose: "stand", n: "Cổng hoa hồng", f: "ho1", box: [1, 0, 2, 3], l: ["Đứng giữa cổng vòm hoa, cầm mũ", "Quay đầu nhìn nghiêng", "Hoa ở tiền cảnh mờ"] },
+    { pose: "wide", n: "Cánh đồng hoa vàng", f: "ho2", box: [1, 0, 2, 3], l: ["Dang tay chạm hoa, bước chậm", "Chụp từ thấp", "Chừa núi xa phía trên"] },
+    { pose: "sit", n: "Ngồi dưới cây hoa anh đào", f: "ho3", box: [0, 0, 2, 3], l: ["Ngồi cạnh thân cây, ngẩng nhìn hoa", "Tay đặt lên đầu gối", "Chừa cành hoa phía trên"] },
+    { pose: "stand", n: "Đứng giữa cánh đồng oải hương", f: "mh10", box: [1, 0, 3, 3], l: ["Một tay chạm hoa, cười nhìn máy", "Đứng bên phải khung", "Chừa luống hoa dẫn tới đồi xa"] },
     { pose: 'wave', n: 'Giơ tay vui vẻ', box: [1, 0, 3, 3], l: ['Hai bó hoa hoặc cành hoa làm tiền cảnh', 'Chừa trống 3 ô phía trên'] },
     { pose: 'face', n: 'Cận mặt cạnh hoa', box: [1, 0, 3, 2], l: ['Cận mặt, hoa che một góc khung', 'Chừa trống phía trên và bên phải'] } ] },
   { id: 'dong', n: 'Đồng cỏ / đồi / rừng', ic: '⛰️', c: ['#7c8a3a', '#2a2a14'], tip: 'Đi lúc nắng chiều vàng cho tóc có viền sáng. Mặc áo sáng màu để nổi trên nền xanh hoặc nâu.', cards: [
     { pose: 'wide', n: 'Dang tay đón gió', box: [0, 1, 2, 3], l: ['Dang tay duỗi thẳng, đầy sức sống', 'Chừa trống 3 ô phía trên và 2 ô bên phải'] },
+    { pose: "sit", n: "Ngồi bên hồ mùa thu", f: "dg1", box: [0, 0, 2, 3], l: ["Ngồi bên hồ lá đỏ, một chân co", "Nhìn mặt nước", "Chừa hồ bên phải"] },
     { pose: 'sit', n: 'Ngồi hoặc nằm trên cỏ', box: [1, 0, 3, 3], l: ['Người ở 6 ô bên phải', 'Chụp toàn thân, chừa cảnh bên trái'] },
     { pose: 'back', n: 'Quay lưng ngắm cảnh', box: [1, 1, 3, 3], l: ['Ngẩng nhìn ra xa, vai thả lỏng', 'Chừa phong cảnh ở 1/3 khung bên trái'] } ] },
   { id: 'nha', n: 'Nhà cổ / quán Nhật', ic: '🏯', c: ['#7a5a3a', '#241810'], tip: 'Hợp tường gỗ, cửa trượt, đèn lồng. Chọn tông nâu, kem, mặc áo trơn để hợp nền.', cards: [
@@ -70,6 +106,11 @@ const SCENES = [
     { pose: 'stand', n: 'Đứng cạnh cửa', box: [1, 0, 2, 3], l: ['Đứng cạnh khung cửa, dựa nhẹ', 'Mắt nhìn ra ngoài, miệng cười nhẹ'] } ] },
   { id: 'bien', n: 'Biển / tuyết', ic: '🏖️', c: ['#6a8aa8', '#1a2430'], tip: 'Nền sáng nên tăng sáng 0.3–0.7 EV hoặc bấm vào mặt người để lấy nét và đo sáng. Mặc màu đậm để nổi trên cát, tuyết.', cards: [
     { pose: 'jump', n: 'Giơ chân cao dang tay', box: [0, 0, 2, 3], l: ['Dang tay, nhấc một chân cao', 'Chụp liên tiếp, chụp từ thấp hướng lên'] },
+    { pose: "walk", n: "Đi dạo trên bờ cát", f: "bi1", box: [1, 0, 2, 3], l: ["Đi chân trần, váy bay nhẹ", "Nhìn ra biển", "Chừa sóng và trời"] },
+    { pose: "sit", n: "Ngồi ghế dưới ô bãi biển", f: "bi2", box: [1, 0, 3, 3], l: ["Ngồi dựa, mũ rộng vành, kính râm", "Nhìn biển", "Chừa biển bên trái"] },
+    { pose: "back", n: "Quay lưng đứng bên vách đá", f: "bi3", box: [0, 0, 2, 3], l: ["Quay lưng nhìn biển", "Một tay giữ mũ", "Chừa biển và trời"] },
+    { pose: "stand", n: "Đội mũ cói trên bãi biển", f: "mh8", box: [1, 0, 3, 3], l: ["Một tay giữ vành mũ, quay cười", "Đứng bên phải khung", "Chừa biển và trời bên trái"] },
+    { pose: "stand", n: "Đứng bên hồ tuyết cầm đồ uống", f: "mh11", box: [1, 0, 3, 3], l: ["Cầm cốc nóng, nhìn ra hồ", "Đứng giữa-phải khung", "Chừa núi tuyết bên trái"] },
     { pose: 'wide', n: 'Dang tay đón gió', box: [0, 1, 2, 3], l: ['Chừa nhiều trời phía trên', 'Chụp từ thấp hướng lên'] } ] },
   { id: 'sn', n: 'Sinh nhật / bánh', ic: '🎂', c: ['#a8527a', '#2a1020'], tip: 'Chụp gần, ánh sáng ấm, tắt đèn trần để nến nổi bật. Dùng mũ giấy, bánh làm tiền cảnh.', cards: [
     { pose: 'face', n: 'Chống cằm cười', box: [0, 1, 3, 3], l: ['Chừa trống phía trên', 'Mỉm cười nhìn ống kính', 'Tay chống cằm, cạnh bánh kem'] },
@@ -86,8 +127,10 @@ const SCENES = [
 ];
 /* Ảnh mẫu thật (nhân vật Mai) theo thứ tự thẻ; thẻ nào thiếu ảnh thì dùng hình bóng người */
 const POSE_PHOTOS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
-const NEW_PHOTOS = ['sn1', 'sn2', 'sn3', 'sn4', 'cf1', 'cf2', 'cf3', 'cf4']; /* tên ảnh (thuộc tính f) đã có file trong poses/ */
+const NEW_PHOTOS = ['sn1', 'sn2', 'sn3', 'sn4', 'cf1', 'cf2', 'cf3', 'cf4', 'ph1', 'ph2', 'ph3', 'ph4', 'ph5', 'ph6', 'mh0', 'mh1', 'mh2', 'vl1', 'vl2', 'vl3', 'vl4', 'mh3', 'mh4', 'mh5', 'mh6', 'mh7', 'ds1', 'ds2', 'ds3', 'ds4', 'mh9', 'an1', 'an2', 'an3', 'an4', 'ho1', 'ho2', 'ho3', 'dg1', 'bi1', 'bi2', 'bi3', 'mh10', 'mh8', 'mh11']; /* tên ảnh (thuộc tính f) đã có file trong poses/ */
 { let n = 0; SCENES.forEach((s) => s.cards.forEach((c) => { if (c.f) { if (NEW_PHOTOS.includes(c.f)) c.img = 'poses/' + c.f + '.jpg'; return; } if (POSE_PHOTOS.includes(n)) c.img = 'poses/p' + n + '.jpg'; n++; })); }
+/* tự nhận ảnh mới: thẻ có f mà chưa có img thì thử tải poses/<f>.jpg */
+SCENES.forEach((s) => s.cards.forEach((c) => { if (c.f && !c.img) { const im = new Image(); im.onload = () => { c.img = 'poses/' + c.f + '.jpg'; }; im.src = 'poses/' + c.f + '.jpg'; } }));
 let guide = { sc: 'basic', i: 0 }, userImg = null;
 const curCard = () => { const sc = SCENES.find((x) => x.id === guide.sc) || SCENES[0]; return sc.cards[guide.i] || sc.cards[0]; };
 function thirdsCard(c, scn) {
@@ -274,13 +317,15 @@ const tCam = el('button', 'on', '📷 Chụp'), tEdit = el('button', '', '🎨 C
 const body = el('div'); body.id = 'phBody'; root.append(top, body); document.body.append(root);
 const pCam = el('div'), pEdit = el('div'); body.append(pCam, pEdit);
 const inCap = el('input'); inCap.type = 'file'; inCap.accept = 'image/*'; inCap.setAttribute('capture', 'environment'); inCap.hidden = true;
+const inCap2 = el('input'); inCap2.type = 'file'; inCap2.accept = 'image/*'; inCap2.hidden = true;
 const inPick = el('input'); inPick.type = 'file'; inPick.accept = 'image/*'; inPick.multiple = true; inPick.hidden = true;
-root.append(inCap, inPick);
+root.append(inCap, inCap2, inPick);
 let tab = 'cam';
 function setTab(t) { tab = t; tCam.classList.toggle('on', t === 'cam'); tEdit.classList.toggle('on', t === 'edit'); pCam.hidden = t !== 'cam'; pEdit.hidden = t !== 'edit'; if (t === 'cam') camStart(); else { camStop(); renderEdit(); } }
 tCam.onclick = () => setTab('cam'); tEdit.onclick = () => setTab('edit');
 bX.onclick = () => { camStop(); root.hidden = true; };
 $('#bPhoto').onclick = () => { root.hidden = false; setTab(photos.length && tab === 'edit' ? 'edit' : 'cam'); };
+inCap2.onchange = (e) => inCap.onchange(e);
 inCap.onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) { await addPhoto(f); camMsg('Đã nhận ảnh. Mở tab "Chỉnh ảnh" để chỉnh.'); renderCamThumbs(); } };
 inPick.onchange = async (e) => { const fs = [...e.target.files]; e.target.value = ''; for (const f of fs) { try { await addPhoto(f); } catch (_) { } } renderCamThumbs(); if (fs.length) setTab('edit'); };
 
@@ -412,7 +457,8 @@ function buildCam() {
   mk('⏱ Hẹn giờ: tắt', (b) => { timer = timer === 0 ? 3 : timer === 3 ? 10 : 0; b.textContent = '⏱ Hẹn giờ: ' + (timer ? timer + 's' : 'tắt'); });
   mk('🔄 Lật camera', () => { facing = facing === 'user' ? 'environment' : 'user'; camStart(); });
   const sc = el('div', 'ph-sl'); sc.append(el('span', '', 'Cỡ khung dáng')); const r = el('input'); r.type = 'range'; r.min = 40; r.max = 95; r.value = ghostScale; r.oninput = () => { ghostScale = +r.value; drawOv(); }; sc.append(r, el('span', ''));
-  lensBar = el('div', 'ph-row'); lensBar.style.justifyContent = 'center'; [0.5, 1, 2, 5].forEach((v) => { const b = el('button', 'chip' + (v === lens ? ' on' : ''), v === 0.5 ? '📱 Cam gốc iPhone' : v + 'x'); b.dataset.v = v; b.style.minWidth = v === 0.5 ? '0' : '56px'; b.onclick = () => { if (v === 0.5) { camMsg('Đang mở camera iPhone — chụp xong ảnh sẽ về đây.'); inCap.click(); return; } lens = v; camStart(); }; lensBar.append(b); });
+  const pt = el('button', 'chip', '🧑 Cam iPhone: thử Chân dung'); pt.onclick = () => { camMsg('Chọn "Chụp ảnh" trong bảng hiện ra. Nếu không thấy Chân dung, hãy chụp bằng app Camera rồi bấm "Chọn ảnh từ thư viện".'); inCap2.click(); };
+  lensBar = el('div', 'ph-row'); lensBar.style.justifyContent = 'center'; lensBar.style.flexWrap = 'wrap'; [0.5, 1, 2, 5].forEach((v) => { const b = el('button', 'chip' + (v === lens ? ' on' : ''), v === 0.5 ? '📱 Cam gốc iPhone' : v + 'x'); b.dataset.v = v; b.style.minWidth = v === 0.5 ? '0' : '56px'; b.onclick = () => { if (v === 0.5) { camMsg('Đang mở camera iPhone — chụp xong ảnh sẽ về đây.'); inCap.click(); return; } lens = v; camStart(); }; lensBar.append(b); }); lensBar.append(pt);
   const sh = el('button', 'ph-shutter'); sh.onclick = shoot; sh.title = 'Chụp'; sh.textContent = '📸'; sh.style.fontSize = '30px';
   const alt = el('div', 'ph-row'); const b1 = el('button', 'pri', '📸 Mở camera máy (chụp thường)'); b1.onclick = () => inCap.click(); const b2 = el('button', 'chip', '🖼 Chọn ảnh từ thư viện'); b2.onclick = () => inPick.click(); alt.append(b1, b2);
   buildGuideUI();
