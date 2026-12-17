@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edit Nhanh Của Sỹ</title>
+<meta name="claude:search" content="Ứng dụng dựng video nhanh trên điện thoại, giao diện tối kiểu CapCut bằng tiếng Việt. Cắt ghép, tốc độ, chuyển cảnh, keyframe zoom, chữ, sticker, nhạc nền, hiệu ứng âm thanh, bộ lọc màu và LUT D-Log xem trực tiếp, mẫu dựng 1 chạm, xuất MP4 ngay trong trình duyệt.">
+<link rel="stylesheet" href="style.css">
+<script>{const a=[10,12,13,14,15];document.documentElement.style.setProperty("--bgimg","url(poses/p"+a[Math.floor(Math.random()*a.length)]+".jpg)")}</script>
+</head>
+<body>
+<header>
+  <div class="brand">✂ Edit Nhanh Của Sỹ</div>
+  <div class="hbtns">
+    <button id="bPhoto" class="ic" title="Chụp & chỉnh ảnh">📷</button>
+    <button id="bUndo" class="ic" title="Hoàn tác">↶</button>
+    <button id="bAdd" class="pri">＋ Thêm video</button>
+  </div>
+</header>
+
+<section id="top">
+  <div id="stageWrap">
+    <div id="stage"><canvas id="gv"></canvas><canvas id="tv"></canvas><div id="empty">Chưa có video.<br>Bấm <b>＋ Thêm video</b></div></div>
+  </div>
+  <div id="side">
+    <div class="pl"><button id="bPlay" class="ic big">▶</button><span id="tcode">0:00 / 0:00</span></div>
+    <input id="seek" type="range" min="0" max="1000" value="0">
+    <div id="ratios" class="chips"></div>
+    <button id="bBig" class="chip">⤢ Phóng to</button>
+  </div>
+</section>
+
+<div id="strip"></div>
+
+<main id="panel"></main>
+
+<nav id="tabs"></nav>
+
+<video id="vA" playsinline preload="auto"></video>
+<video id="vB" playsinline preload="auto"></video>
+
+<input id="fVideo" type="file" accept="video/*" multiple hidden>
+<input id="fMusic" type="file" accept="audio/*,video/*" hidden>
+<input id="fLut" type="file" accept=".cube" hidden>
+<input id="fSticker" type="file" accept="image/*" hidden>
+<input id="fSfx" type="file" accept="audio/*" hidden>
+
+<div id="busy" hidden><div class="box"><div id="busyTxt">Đang xử lý…</div><div class="bar"><i id="busyBar"></i></div><button id="busyCancel">Dừng</button></div></div>
+<div id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+<script type="module" src="photo.js"></script>
+</body>
+</html>
