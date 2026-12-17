@@ -326,12 +326,12 @@ async function camStart() {
   camStop(); if (!noLive) camMsg('');
   if (noLive) { panelMode(true); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { panelMode(true); return; }
-  const open = async (dev) => navigator.mediaDevices.getUserMedia({ video: Object.assign(dev ? { deviceId: { exact: dev } } : { facingMode: { ideal: facing } }, { width: { ideal: 4096 }, height: { ideal: 3072 } }), audio: false });
+  const open = async (dev) => navigator.mediaDevices.getUserMedia({ video: dev ? { deviceId: { exact: dev }, width: { ideal: 3024 }, height: { ideal: 4032 } } : { facingMode: { ideal: facing }, width: { ideal: 4096 }, height: { ideal: 3072 } }, audio: false });
   try {
     stream = await open(null);
     if (facing === 'environment') {
       if (!lensDev) await findLenses();
-      const want = lens === 0.5 ? lensDev.ultra : lens === 5 ? lensDev.tele : lensDev.main;
+      const want = lens === 0.5 ? lensDev.ultra : lens === 5 ? lensDev.tele : null; /* 1x và 2x dùng luôn luồng camera mặc định để khỏi bị lệch khung */
       const cur = stream.getVideoTracks()[0].getSettings().deviceId;
       if (want && want.deviceId && want.deviceId !== cur) { try { const s2 = await open(want.deviceId); stream.getTracks().forEach((t) => t.stop()); stream = s2; } catch (_) { } }
       const usedTele = lens === 5 && lensDev.tele && stream.getVideoTracks()[0].getSettings().deviceId === lensDev.tele.deviceId;
