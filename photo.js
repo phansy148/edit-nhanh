@@ -317,15 +317,13 @@ const tCam = el('button', 'on', '📷 Chụp'), tEdit = el('button', '', '🎨 C
 const body = el('div'); body.id = 'phBody'; root.append(top, body); document.body.append(root);
 const pCam = el('div'), pEdit = el('div'); body.append(pCam, pEdit);
 const inCap = el('input'); inCap.type = 'file'; inCap.accept = 'image/*'; inCap.setAttribute('capture', 'environment'); inCap.hidden = true;
-const inCap2 = el('input'); inCap2.type = 'file'; inCap2.accept = 'image/*'; inCap2.hidden = true;
 const inPick = el('input'); inPick.type = 'file'; inPick.accept = 'image/*'; inPick.multiple = true; inPick.hidden = true;
-root.append(inCap, inCap2, inPick);
+root.append(inCap, inPick);
 let tab = 'cam';
 function setTab(t) { tab = t; tCam.classList.toggle('on', t === 'cam'); tEdit.classList.toggle('on', t === 'edit'); pCam.hidden = t !== 'cam'; pEdit.hidden = t !== 'edit'; if (t === 'cam') camStart(); else { camStop(); renderEdit(); } }
 tCam.onclick = () => setTab('cam'); tEdit.onclick = () => setTab('edit');
 bX.onclick = () => { camStop(); root.hidden = true; };
 $('#bPhoto').onclick = () => { root.hidden = false; setTab(photos.length && tab === 'edit' ? 'edit' : 'cam'); };
-inCap2.onchange = (e) => inCap.onchange(e);
 inCap.onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) { await addPhoto(f); camMsg('Đã nhận ảnh. Mở tab "Chỉnh ảnh" để chỉnh.'); renderCamThumbs(); } };
 inPick.onchange = async (e) => { const fs = [...e.target.files]; e.target.value = ''; for (const f of fs) { try { await addPhoto(f); } catch (_) { } } renderCamThumbs(); if (fs.length) setTab('edit'); };
 
@@ -457,8 +455,7 @@ function buildCam() {
   mk('⏱ Hẹn giờ: tắt', (b) => { timer = timer === 0 ? 3 : timer === 3 ? 10 : 0; b.textContent = '⏱ Hẹn giờ: ' + (timer ? timer + 's' : 'tắt'); });
   mk('🔄 Lật camera', () => { facing = facing === 'user' ? 'environment' : 'user'; camStart(); });
   const sc = el('div', 'ph-sl'); sc.append(el('span', '', 'Cỡ khung dáng')); const r = el('input'); r.type = 'range'; r.min = 40; r.max = 95; r.value = ghostScale; r.oninput = () => { ghostScale = +r.value; drawOv(); }; sc.append(r, el('span', ''));
-  const pt = el('button', 'chip', '🧑 Cam iPhone: thử Chân dung'); pt.onclick = () => { camMsg('Chọn "Chụp ảnh" trong bảng hiện ra. Nếu không thấy Chân dung, hãy chụp bằng app Camera rồi bấm "Chọn ảnh từ thư viện".'); inCap2.click(); };
-  lensBar = el('div', 'ph-row'); lensBar.style.justifyContent = 'center'; lensBar.style.flexWrap = 'wrap'; [0.5, 1, 2, 5].forEach((v) => { const b = el('button', 'chip' + (v === lens ? ' on' : ''), v === 0.5 ? '📱 Cam gốc iPhone' : v + 'x'); b.dataset.v = v; b.style.minWidth = v === 0.5 ? '0' : '56px'; b.onclick = () => { if (v === 0.5) { camMsg('Đang mở camera iPhone — chụp xong ảnh sẽ về đây.'); inCap.click(); return; } lens = v; camStart(); }; lensBar.append(b); }); lensBar.append(pt);
+  lensBar = el('div', 'ph-row'); lensBar.style.justifyContent = 'center'; lensBar.style.flexWrap = 'wrap'; [0.5, 1, 2, 5].forEach((v) => { const b = el('button', 'chip' + (v === lens ? ' on' : ''), v === 0.5 ? '📱 Cam gốc iPhone' : v + 'x'); b.dataset.v = v; b.style.minWidth = v === 0.5 ? '0' : '56px'; b.onclick = () => { if (v === 0.5) { camMsg('Đang mở camera iPhone — chụp xong ảnh sẽ về đây.'); inCap.click(); return; } lens = v; camStart(); }; lensBar.append(b); });
   const sh = el('button', 'ph-shutter'); sh.onclick = shoot; sh.title = 'Chụp'; sh.textContent = '📸'; sh.style.fontSize = '30px';
   const alt = el('div', 'ph-row'); const b1 = el('button', 'pri', '📸 Mở camera máy (chụp thường)'); b1.onclick = () => inCap.click(); const b2 = el('button', 'chip', '🖼 Chọn ảnh từ thư viện'); b2.onclick = () => inPick.click(); alt.append(b1, b2);
   buildGuideUI();
