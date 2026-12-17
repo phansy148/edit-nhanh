@@ -285,7 +285,7 @@ inCap.onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''
 inPick.onchange = async (e) => { const fs = [...e.target.files]; e.target.value = ''; for (const f of fs) { try { await addPhoto(f); } catch (_) { } } renderCamThumbs(); if (fs.length) setTab('edit'); };
 
 /* ----- tab Chụp ----- */
-let noLive = false, stream = null, facing = 'environment', grid = true, center = false, timer = 0, pose = 'stand', ghostOn = true, ghostScale = 70;
+let lensBar = null, noLive = false, stream = null, facing = 'environment', grid = true, center = false, timer = 0, pose = 'stand', ghostOn = true, ghostScale = 70;
 const stage = el('div', 'ph-stage'), vid = el('video'); vid.playsInline = true; vid.muted = true; vid.setAttribute('playsinline', '');
 const ov = el('div', 'ov'); const flash = el('div', 'ph-flash'); const cd = el('div', 'ph-cd'); cd.hidden = true; const ghost = el('div', 'ph-ghost');
 const capEl = el('div', 'ph-cap'); stage.append(vid, ov, ghost, capEl, flash, cd);
@@ -315,22 +315,40 @@ function panelMode(on) {
   stage.style.background = on ? 'linear-gradient(#232838,#0e0f13)' : '#000'; ghost.style.opacity = on ? '.9' : '.5';
   if (on) { stage.style.aspectRatio = '3/4'; camMsg('Khung Artifacts không cho camera trực tiếp. Chọn dáng mẫu, rồi bấm nút tròn để mở camera iPhone chụp (ảnh tự vào tab Chỉnh ảnh).'); }
 }
+let lens = 1, zoomD = 1, lensDev = null, curDev = '';
+async function findLenses() {
+  try { const all = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput'); const L = (d) => (d.label || '').toLowerCase();
+    const back = all.filter((d) => /back|rear|sau|environment/.test(L(d)));
+    lensDev = { ultra: back.find((d) => /ultra|0[.,]5|siêu/.test(L(d))), tele: back.find((d) => /tele/.test(L(d))), main: back.find((d) => !/ultra|tele|dual|triple/.test(L(d))) || back[0] }; } catch (_) { lensDev = {}; }
+}
+function applyZoomCss() { vid.style.transform = (facing === 'user' ? 'scaleX(-1) ' : '') + (zoomD > 1 ? 'scale(' + zoomD + ')' : 'none'); if (vid.style.transform === '') vid.style.transform = 'none'; }
 async function camStart() {
   camStop(); if (!noLive) camMsg('');
   if (noLive) { panelMode(true); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { panelMode(true); return; }
+  const open = async (dev) => navigator.mediaDevices.getUserMedia({ video: Object.assign(dev ? { deviceId: { exact: dev } } : { facingMode: { ideal: facing } }, { width: { ideal: 4096 }, height: { ideal: 3072 } }), audio: false });
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facing }, width: { ideal: 4096 }, height: { ideal: 3072 } }, audio: false });
-    vid.srcObject = stream; vid.style.transform = facing === 'user' ? 'scaleX(-1)' : 'none'; await vid.play().catch(() => { });
+    stream = await open(null);
+    if (facing === 'environment') {
+      if (!lensDev) await findLenses();
+      const want = lens === 0.5 ? lensDev.ultra : lens === 5 ? lensDev.tele : lensDev.main;
+      const cur = stream.getVideoTracks()[0].getSettings().deviceId;
+      if (want && want.deviceId && want.deviceId !== cur) { try { const s2 = await open(want.deviceId); stream.getTracks().forEach((t) => t.stop()); stream = s2; } catch (_) { } }
+      const usedTele = lens === 5 && lensDev.tele && stream.getVideoTracks()[0].getSettings().deviceId === lensDev.tele.deviceId;
+      zoomD = lens === 2 ? 2 : lens === 5 ? (usedTele ? 1 : 5) : 1;
+    } else zoomD = 1;
+    vid.srcObject = stream; applyZoomCss(); await vid.play().catch(() => { });
     vid.onloadedmetadata = () => { if (vid.videoWidth) stage.style.aspectRatio = vid.videoWidth + '/' + vid.videoHeight; };
     if (vid.videoWidth) stage.style.aspectRatio = vid.videoWidth + '/' + vid.videoHeight;
+    const st = stream.getVideoTracks()[0].getSettings(); camMsg('Độ phân giải: ' + (st.width || '?') + '×' + (st.height || '?') + (zoomD > 1 ? ' · zoom số ' + zoomD + 'x' : ''));
   } catch (e) { panelMode(true); }
+  if (lensBar) [...lensBar.children].forEach((b) => b.classList.toggle('on', +b.dataset.v === lens));
 }
 function camStop() { if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } vid.srcObject = null; }
 async function shoot() {
   if (!stream || !vid.videoWidth) { inCap.click(); return; }
   if (timer) { cd.hidden = false; for (let s = timer; s > 0; s--) { cd.textContent = s; await new Promise((r) => setTimeout(r, 1000)); } cd.hidden = true; }
-  const c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight; c.getContext('2d').drawImage(vid, 0, 0);
+  const c = document.createElement('canvas'); const vw = vid.videoWidth, vh = vid.videoHeight, cw = Math.round(vw / zoomD), ch = Math.round(vh / zoomD); c.width = cw; c.height = ch; const g2 = c.getContext('2d'); if (facing === 'user') { g2.translate(cw, 0); g2.scale(-1, 1); } g2.drawImage(vid, (vw - cw) / 2, (vh - ch) / 2, cw, ch, 0, 0, cw, ch);
   flash.style.opacity = '.9'; setTimeout(() => (flash.style.opacity = '0'), 120);
   const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.95));
   await addPhoto(new File([blob], 'anh-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '') + '.jpg', { type: 'image/jpeg' }));
@@ -383,10 +401,11 @@ function buildCam() {
   mk('⏱ Hẹn giờ: tắt', (b) => { timer = timer === 0 ? 3 : timer === 3 ? 10 : 0; b.textContent = '⏱ Hẹn giờ: ' + (timer ? timer + 's' : 'tắt'); });
   mk('🔄 Lật camera', () => { facing = facing === 'user' ? 'environment' : 'user'; camStart(); });
   const sc = el('div', 'ph-sl'); sc.append(el('span', '', 'Cỡ khung dáng')); const r = el('input'); r.type = 'range'; r.min = 40; r.max = 95; r.value = ghostScale; r.oninput = () => { ghostScale = +r.value; drawOv(); }; sc.append(r, el('span', ''));
+  lensBar = el('div', 'ph-row'); lensBar.style.justifyContent = 'center'; [0.5, 1, 2, 5].forEach((v) => { const b = el('button', 'chip' + (v === lens ? ' on' : ''), v === 0.5 ? '0,5x' : v + 'x'); b.dataset.v = v; b.style.minWidth = '56px'; b.onclick = () => { lens = v; camStart(); }; lensBar.append(b); });
   const sh = el('button', 'ph-shutter'); sh.onclick = shoot; sh.title = 'Chụp'; sh.textContent = '📸'; sh.style.fontSize = '30px';
   const alt = el('div', 'ph-row'); const b1 = el('button', 'pri', '📸 Mở camera máy (chụp thường)'); b1.onclick = () => inCap.click(); const b2 = el('button', 'chip', '🖼 Chọn ảnh từ thư viện'); b2.onclick = () => inPick.click(); alt.append(b1, b2);
   buildGuideUI();
-  pCam.append(stage, camMsgEl, sh, bar, sc, el('div', 'ph-hint', 'Chọn bối cảnh rồi chọn thẻ dáng: khung mờ và chữ hướng dẫn hiện trên màn hình, ô vàng là chỗ đặt người.'), scRow, cardRow, guideEl, poseTip, alt, el('div', 'ph-hint', 'Ảnh đã chụp / đã chọn:'), thumbs);
+  pCam.append(stage, lensBar, camMsgEl, sh, bar, sc, el('div', 'ph-hint', 'Chọn bối cảnh rồi chọn thẻ dáng: khung mờ và chữ hướng dẫn hiện trên màn hình, ô vàng là chỗ đặt người.'), scRow, cardRow, guideEl, poseTip, alt, el('div', 'ph-hint', 'Ảnh đã chụp / đã chọn:'), thumbs);
   drawOv(); renderCamThumbs();
 }
 
