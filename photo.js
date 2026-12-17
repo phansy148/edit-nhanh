@@ -286,9 +286,11 @@ inPick.onchange = async (e) => { const fs = [...e.target.files]; e.target.value 
 
 /* ----- tab Chụp ----- */
 let lensBar = null, noLive = false, stream = null, facing = 'environment', grid = true, center = false, timer = 0, pose = 'stand', ghostOn = true, ghostScale = 70;
-const stage = el('div', 'ph-stage'), vid = el('video'); vid.playsInline = true; vid.muted = true; vid.setAttribute('playsinline', '');
+const stage = el('div', 'ph-stage'); let vid = null;
+function newVid() { const v = el('video'); v.playsInline = true; v.muted = true; v.setAttribute('playsinline', ''); if (vid) { v.style.display = vid.style.display; vid.srcObject = null; vid.replaceWith(v); } else stage.prepend(v); vid = v; }
+newVid();
 const ov = el('div', 'ov'); const flash = el('div', 'ph-flash'); const cd = el('div', 'ph-cd'); cd.hidden = true; const ghost = el('div', 'ph-ghost');
-const capEl = el('div', 'ph-cap'); stage.append(vid, ov, ghost, capEl, flash, cd);
+const capEl = el('div', 'ph-cap'); stage.append(ov, ghost, capEl, flash, cd);
 const camMsgEl = el('div', 'ph-msg'), poseTip = el('div', 'ph-hint');
 function drawOv() {
   ov.innerHTML = '<svg viewBox="0 0 300 400" preserveAspectRatio="none" width="100%" height="100%" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none">' +
@@ -326,6 +328,7 @@ async function camStart() {
   camStop(); if (!noLive) camMsg('');
   if (noLive) { panelMode(true); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { panelMode(true); return; }
+  newVid();
   const open = async (dev) => navigator.mediaDevices.getUserMedia({ video: dev ? { deviceId: { exact: dev }, width: { ideal: 3024 }, height: { ideal: 4032 } } : { facingMode: { ideal: facing }, width: { ideal: 4096 }, height: { ideal: 3072 } }, audio: false });
   try {
     stream = await open(null);
@@ -471,3 +474,5 @@ buildCam(); pEdit.hidden = true;
 
 /* để kiểm thử */
 export const _test = { analyze, renderImage, finalParams, parseCube, PRESETS, POSES, ADJ0 };
+/* mở thẳng vào mục chụp ảnh */
+$('#bPhoto').onclick();
