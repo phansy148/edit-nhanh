@@ -317,11 +317,11 @@ function panelMode(on) {
   stage.style.background = on ? 'linear-gradient(#232838,#0e0f13)' : '#000'; ghost.style.opacity = on ? '.9' : '.5';
   if (on) { stage.style.aspectRatio = '3/4'; camMsg('Khung Artifacts không cho camera trực tiếp. Chọn dáng mẫu, rồi bấm nút tròn để mở camera iPhone chụp (ảnh tự vào tab Chỉnh ảnh).'); }
 }
-let lens = 1, zoomD = 1, lensDev = null, curDev = '';
+let dbg = '', lens = 1, zoomD = 1, lensDev = null, curDev = '';
 async function findLenses() {
   try { const all = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput'); const L = (d) => (d.label || '').toLowerCase();
     const back = all.filter((d) => /back|rear|sau|environment/.test(L(d)));
-    lensDev = { ultra: back.find((d) => /ultra|0[.,]5|siêu/.test(L(d))), tele: back.find((d) => /tele/.test(L(d))), main: back.find((d) => !/ultra|tele|dual|triple/.test(L(d))) || back[0] }; } catch (_) { lensDev = {}; }
+    lensDev = { names: all.map((d) => d.label || '?').join(' / '), ultra: back.find((d) => /ultra|0[.,]5|siêu/.test(L(d))), tele: back.find((d) => /tele/.test(L(d))), main: back.find((d) => !/ultra|tele|dual|triple/.test(L(d))) || back[0] }; } catch (_) { lensDev = {}; }
 }
 function applyZoomCss() { vid.style.transform = (facing === 'user' ? 'scaleX(-1) ' : '') + (zoomD > 1 ? 'scale(' + zoomD + ')' : 'none'); if (vid.style.transform === '') vid.style.transform = 'none'; }
 async function camStart() {
@@ -336,14 +336,22 @@ async function camStart() {
       if (!lensDev) await findLenses();
       const want = lens === 0.5 ? lensDev.ultra : lens === 5 ? lensDev.tele : null; /* 1x và 2x dùng luôn luồng camera mặc định để khỏi bị lệch khung */
       const cur = stream.getVideoTracks()[0].getSettings().deviceId;
-      if (want && want.deviceId && want.deviceId !== cur) { try { const s2 = await open(want.deviceId); stream.getTracks().forEach((t) => t.stop()); stream = s2; } catch (_) { } }
+      dbg = '';
+      if (lens === 0.5 || lens === 5) {
+        if (want && want.deviceId && want.deviceId !== cur) { try { const s2 = await open(want.deviceId); stream.getTracks().forEach((t) => t.stop()); stream = s2; } catch (e) { dbg = ' · lỗi mở ống kính: ' + (e.name || e); } }
+        else if (!want) {
+          const tr = stream.getVideoTracks()[0]; const cap = tr.getCapabilities ? tr.getCapabilities() : {};
+          if (cap.zoom && cap.zoom.min <= (lens === 0.5 ? 0.5 : 1)) { try { await tr.applyConstraints({ advanced: [{ zoom: Math.max(cap.zoom.min, lens) }] }); dbg = ' · zoom phần cứng ' + lens + 'x'; } catch (_) { } }
+          else dbg = ' · không thấy ống kính ' + (lens === 0.5 ? 'siêu rộng' : 'tele') + ' (' + (lensDev.names || 'không có tên') + ')';
+        }
+      }
       const usedTele = lens === 5 && lensDev.tele && stream.getVideoTracks()[0].getSettings().deviceId === lensDev.tele.deviceId;
-      zoomD = lens === 2 ? 2 : lens === 5 ? (usedTele ? 1 : 5) : 1;
+      zoomD = lens === 2 ? 2 : lens === 5 ? ((usedTele || /phần cứng/.test(dbg)) ? 1 : 5) : 1;
     } else zoomD = 1;
     vid.srcObject = stream; applyZoomCss(); await vid.play().catch(() => { });
     vid.onloadedmetadata = () => { if (vid.videoWidth) stage.style.aspectRatio = vid.videoWidth + '/' + vid.videoHeight; };
     if (vid.videoWidth) stage.style.aspectRatio = vid.videoWidth + '/' + vid.videoHeight;
-    const st = stream.getVideoTracks()[0].getSettings(); camMsg('Độ phân giải: ' + (st.width || '?') + '×' + (st.height || '?') + (zoomD > 1 ? ' · zoom số ' + zoomD + 'x' : ''));
+    const st = stream.getVideoTracks()[0].getSettings(); camMsg('Độ phân giải: ' + (st.width || '?') + '×' + (st.height || '?') + (zoomD > 1 ? ' · zoom số ' + zoomD + 'x' : '') + dbg);
   } catch (e) { panelMode(true); }
   if (lensBar) [...lensBar.children].forEach((b) => b.classList.toggle('on', +b.dataset.v === lens));
 }
