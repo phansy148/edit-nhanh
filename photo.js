@@ -412,7 +412,7 @@ function buildCam() {
   mk('⏱ Hẹn giờ: tắt', (b) => { timer = timer === 0 ? 3 : timer === 3 ? 10 : 0; b.textContent = '⏱ Hẹn giờ: ' + (timer ? timer + 's' : 'tắt'); });
   mk('🔄 Lật camera', () => { facing = facing === 'user' ? 'environment' : 'user'; camStart(); });
   const sc = el('div', 'ph-sl'); sc.append(el('span', '', 'Cỡ khung dáng')); const r = el('input'); r.type = 'range'; r.min = 40; r.max = 95; r.value = ghostScale; r.oninput = () => { ghostScale = +r.value; drawOv(); }; sc.append(r, el('span', ''));
-  lensBar = el('div', 'ph-row'); lensBar.style.justifyContent = 'center'; [0.5, 1, 2, 5].forEach((v) => { const b = el('button', 'chip' + (v === lens ? ' on' : ''), v === 0.5 ? '0,5x' : v + 'x'); b.dataset.v = v; b.style.minWidth = '56px'; b.onclick = () => { lens = v; camStart(); }; lensBar.append(b); });
+  lensBar = el('div', 'ph-row'); lensBar.style.justifyContent = 'center'; [0.5, 1, 2, 5].forEach((v) => { const b = el('button', 'chip' + (v === lens ? ' on' : ''), v === 0.5 ? '📱 Cam gốc iPhone' : v + 'x'); b.dataset.v = v; b.style.minWidth = v === 0.5 ? '0' : '56px'; b.onclick = () => { if (v === 0.5) { camMsg('Đang mở camera iPhone — chụp xong ảnh sẽ về đây.'); inCap.click(); return; } lens = v; camStart(); }; lensBar.append(b); });
   const sh = el('button', 'ph-shutter'); sh.onclick = shoot; sh.title = 'Chụp'; sh.textContent = '📸'; sh.style.fontSize = '30px';
   const alt = el('div', 'ph-row'); const b1 = el('button', 'pri', '📸 Mở camera máy (chụp thường)'); b1.onclick = () => inCap.click(); const b2 = el('button', 'chip', '🖼 Chọn ảnh từ thư viện'); b2.onclick = () => inPick.click(); alt.append(b1, b2);
   buildGuideUI();
